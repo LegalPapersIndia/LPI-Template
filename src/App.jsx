@@ -6,17 +6,17 @@ import './index.css';
 
 export default function App() {
   useEffect(() => {
-    // Apply saved theme or system preference
-    const saved = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // Apply saved theme or system preference
+  const saved = localStorage.getItem('lpi_theme');   
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
-    if (saved) {
-      document.documentElement.classList.toggle('dark', saved === 'dark');
-    } else {
-      document.documentElement.classList.toggle('dark', prefersDark);
-      localStorage.setItem('theme', prefersDark ? 'dark' : 'light');
-    }
-  }, []);
+  if (saved) {
+    document.documentElement.classList.toggle('dark', saved === 'dark');
+  } else {
+    document.documentElement.classList.toggle('dark', prefersDark);
+    localStorage.setItem('lpi_theme', prefersDark ? 'dark' : 'light');  
+  }
+}, []);
 
   return (
     <div className="min-h-screen flex flex-col">

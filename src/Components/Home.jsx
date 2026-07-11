@@ -167,14 +167,13 @@ const ThemeToggle = () => {
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(false);
 
-  useEffect(() => {
-    const saved = localStorage.getItem("lpi_theme");
-    const prefers = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const initial = saved ? saved === "dark" : prefers;
-    setIsDark(initial);
-    document.documentElement.classList.toggle("dark", initial);
-    setMounted(true);
-  }, []);
+ useEffect(() => {
+  const saved = localStorage.getItem("lpi_theme");
+  const initial = saved === "dark"; 
+  setIsDark(initial);
+  document.documentElement.classList.toggle("dark", initial);
+  setMounted(true);
+}, []);
 
   const toggle = () => {
     const next = !isDark;
